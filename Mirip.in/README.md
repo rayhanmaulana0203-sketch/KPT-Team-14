@@ -19,4 +19,8 @@ Aplikasi web sederhana untuk memeriksa kemiripan teks antar dokumen tugas (`.txt
    streamlit run app.py
    ```
 
-3. Buka browser sesuai URL yang tampil (biasanya `http://localhost:8501`), upload 10–30 file `.txt`/`.docx`, lalu klik **Periksa Kemiripan**.
+3. Buka browser sesuai URL yang tampil (biasanya `http://localhost:8501`), upload file `.txt`/`.docx`, lalu klik **Periksa Kemiripan**. Jumlah 10–30 file disarankan; aplikasi menerima minimal 2 file valid.
+
+## Laporan demo
+
+[Unduh laporan presentasi Mirip.in (PDF)](Laporan_Demo_Mirip_in.pdf)
