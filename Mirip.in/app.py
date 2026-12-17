@@ -200,10 +200,6 @@ def main() -> None:
 
         total_files = len(uploaded_files) if uploaded_files else 0
         total_pairs = total_files * (total_files - 1) // 2
-        metric_files, metric_pairs, metric_formats = st.columns(3)
-        metric_files.metric("Dokumen dipilih", total_files)
-        metric_pairs.metric("Pasangan yang dibandingkan", total_pairs)
-        metric_formats.metric("Format didukung", "TXT · DOCX")
         st.progress(min(total_files / 30, 1.0))
         st.caption(f"{total_files} dari 30 file rekomendasi dipilih")
 
