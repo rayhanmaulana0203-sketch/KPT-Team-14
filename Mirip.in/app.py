@@ -128,7 +128,7 @@ def main() -> None:
         page_title="Mirip.in — Cek Kemiripan Teks Tugas",
         page_icon="🔍",
         layout="wide",
-        initial_sidebar_state="expanded",
+        initial_sidebar_state="collapsed",
     )
     inject_custom_css()
 
@@ -148,37 +148,38 @@ def main() -> None:
 
     cpu_count = os.cpu_count() or 2
 
-    with st.sidebar:
-        st.header("Pengaturan analisis")
-        st.caption("Sesuaikan cara dokumen dibandingkan.")
-        method = st.selectbox(
-            "Metode perhitungan",
-            options=["jaccard", "cosine"],
-            format_func=lambda m: "Jaccard — kata unik" if m == "jaccard" else "Cosine — frekuensi kata",
-            help="Jaccard membandingkan kata unik. Cosine juga mempertimbangkan jumlah kemunculan kata.",
-        )
-        max_workers = st.slider(
-            "Proses paralel (worker)",
-            min_value=1,
-            max_value=cpu_count,
-            value=cpu_count,
-            help="Jumlah proses CPU yang menghitung pasangan dokumen secara bersamaan.",
-        )
-        threshold = st.slider(
-            "Tandai kemiripan mulai dari (%)",
-            min_value=0,
-            max_value=100,
-            value=50,
-            help="Pasangan yang mencapai nilai ini akan diberi status kemiripan tinggi.",
-        )
-        st.divider()
-        st.markdown("**Panduan memilih metode**")
+    with st.container(border=True):
+        st.subheader("Pengaturan analisis")
+        method_col, workers_col, threshold_col = st.columns(3)
+        with method_col:
+            method = st.selectbox(
+                "Metode perhitungan",
+                options=["jaccard", "cosine"],
+                format_func=lambda m: "Jaccard — kata unik" if m == "jaccard" else "Cosine — frekuensi kata",
+                help="Jaccard membandingkan kata unik. Cosine juga mempertimbangkan jumlah kemunculan kata.",
+            )
+        with workers_col:
+            max_workers = st.slider(
+                "Proses paralel (worker)",
+                min_value=1,
+                max_value=cpu_count,
+                value=cpu_count,
+                help="Jumlah proses CPU yang menghitung pasangan dokumen secara bersamaan.",
+            )
+        with threshold_col:
+            threshold = st.slider(
+                "Tandai kemiripan mulai dari (%)",
+                min_value=0,
+                max_value=100,
+                value=50,
+                help="Pasangan yang mencapai nilai ini akan diberi status kemiripan tinggi.",
+            )
         st.caption("Jaccard cocok untuk melihat irisan kata yang berbeda. Cosine ikut menghitung frekuensi kemunculan kata.")
 
     step_columns = st.columns(3)
     steps = [
         ("upload_file", "1. Unggah dokumen", "Pilih file .txt atau .docx."),
-        ("tune", "2. Atur analisis", "Pilih metode dan batas di panel kiri."),
+        ("tune", "2. Atur analisis", "Pilih metode, jumlah proses, dan batas kemiripan."),
         ("fact_check", "3. Tinjau hasil", "Bandingkan skor, lalu unduh tabel."),
     ]
     for column, (icon, title, description) in zip(step_columns, steps):
