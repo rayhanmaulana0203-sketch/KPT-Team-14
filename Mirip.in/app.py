@@ -128,13 +128,14 @@ def main() -> None:
         page_title="Mirip.in — Cek Kemiripan Teks Tugas",
         page_icon="🔍",
         layout="wide",
+        initial_sidebar_state="collapsed",
     )
     inject_custom_css()
 
     st.markdown(
         """
         <div class="hero-card">
-            <div class="hero-badge">ANALISIS TEKS • JACCARD + COSINE</div>
+            <div class="hero-badge">PEMERIKSAAN TEKS • JACCARD</div>
             <div class="hero-title">Temukan dokumen yang paling mirip</div>
             <p class="hero-subtitle">
                 Bandingkan dokumen tugas dalam beberapa langkah. Unggah file .txt atau .docx,
@@ -146,38 +147,14 @@ def main() -> None:
     )
 
     cpu_count = os.cpu_count() or 2
-
-    with st.sidebar:
-        st.header("Pengaturan analisis")
-        st.caption("Sesuaikan cara dokumen dibandingkan.")
-        method = st.selectbox(
-            "Metode perhitungan",
-            options=["jaccard", "cosine"],
-            format_func=lambda m: "Jaccard — kata unik" if m == "jaccard" else "Cosine — frekuensi kata",
-            help="Jaccard membandingkan kata unik. Cosine juga mempertimbangkan jumlah kemunculan kata.",
-        )
-        max_workers = st.slider(
-            "Proses paralel (worker)",
-            min_value=1,
-            max_value=cpu_count,
-            value=cpu_count,
-            help="Jumlah proses CPU yang menghitung pasangan dokumen secara bersamaan.",
-        )
-        threshold = st.slider(
-            "Tandai kemiripan mulai dari (%)",
-            min_value=0,
-            max_value=100,
-            value=50,
-            help="Pasangan yang mencapai nilai ini akan diberi status kemiripan tinggi.",
-        )
-        st.divider()
-        st.markdown("**Panduan memilih metode**")
-        st.caption("Jaccard cocok untuk melihat irisan kata yang berbeda. Cosine ikut menghitung frekuensi kemunculan kata.")
+    method = "jaccard"
+    max_workers = cpu_count
+    threshold = 50
 
     step_columns = st.columns(3)
     steps = [
         ("upload_file", "1. Unggah dokumen", "Pilih file .txt atau .docx."),
-        ("tune", "2. Atur analisis", "Pilih metode dan batas di panel kiri."),
+        ("bolt", "2. Proses otomatis", "Sistem membandingkan semua pasangan secara paralel."),
         ("fact_check", "3. Tinjau hasil", "Bandingkan skor, lalu unduh tabel."),
     ]
     for column, (icon, title, description) in zip(step_columns, steps):
