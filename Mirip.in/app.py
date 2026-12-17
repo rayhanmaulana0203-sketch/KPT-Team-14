@@ -54,6 +54,9 @@ def inject_custom_css() -> None:
             font-weight: 600;
             padding: 0.55rem 1.4rem;
         }
+        [data-testid="stToolbar"] {
+            display: none !important;
+        }
         .stAppDeployButton,
         [data-testid="stAppDeployButton"] {
             display: none !important;
